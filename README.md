@@ -5,7 +5,7 @@
 - **前端**：基于 [肥羊的 sub-web-modify](https://github.com/youshandefeiyang/sub-web-modify) 改了默认后端、部分格式选项，并在规则下拉框加入 [Fizz 的 DNS-Prevent-Leakage 规则](https://github.com/fizzyob/DNS-Prevent-Leakage/blob/main/Fizzown_online.ini)。**不需要另外部署肥羊的后端或 sub-web-api**；短链、配置上传等功能则需另外的服务，未部署时不要使用。
 - **后端**：直接使用 [SubConverter-Extended](https://github.com/Aethersailor/SubConverter-Extended) 固定版本 `v1.11.12`。`backend/Dockerfile` 只是继承官方镜像，并非本项目重写的后端。
 
-> **必填：你的自定义域名**。下面的 `frontend.example.com` 和 `backend.example.com` 只是示例，分别替换为你自己的**前端**、**后端**域名。仓库不含现有站点的真实域名、数据库、订阅或密钥。不要把这些数据提交到 GitHub。
+> **必填：你的自定义域名**。先按下文命令将项目里的 `.env.deploy.example` 复制为 **项目根目录的 `.env.deploy`**，然后用 `nano .env.deploy` 修改其中的 `FRONTEND_DOMAIN=frontend.example.com` 和 `BACKEND_DOMAIN=backend.example.com`，分别填入自己的前端、后端域名（只填域名，不加 `https://`）。**只改本机 `.env.deploy`，不必修改源码或 Dockerfile**；部署脚本会读取它并在构建时写入前端。仓库不含现有站点的真实域名、数据库、订阅或密钥。不要把这些数据提交到 GitHub。
 
 ## 最省事的部署方式（Docker + 1Panel）
 
