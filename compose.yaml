@@ -1,0 +1,27 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE:-ghcr.io/fizzyob/sub-converter-stack-backend:1.11.12}
+    build:
+      context: ./backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_BIND_IP:-127.0.0.1}:${BACKEND_PORT:-25500}:25500"
+    volumes:
+      - ./data/backend/db:/base/db
+      - ./data/backend/stats:/base/stats
+      - ./backend/pref.toml:/base/pref.toml:ro
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+  frontend:
+    image: ${FRONTEND_IMAGE:-ghcr.io/fizzyob/sub-converter-stack-frontend:latest}
+    build:
+      context: .
+      args:
+        VUE_APP_SUBCONVERTER_DEFAULT_BACKEND: ${VUE_APP_SUBCONVERTER_DEFAULT_BACKEND:-https://backend.example.com}
+        VUE_APP_MYURLS_DEFAULT_BACKEND: ${VUE_APP_MYURLS_DEFAULT_BACKEND:-https://short.example.com}
+        VUE_APP_CONFIG_UPLOAD_BACKEND: ${VUE_APP_CONFIG_UPLOAD_BACKEND:-https://upload.example.com}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_BIND_IP:-127.0.0.1}:${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - backend
