@@ -495,8 +495,8 @@ export default {
             label: "通用",
             options: [
               {
-                label: "默认规则",
-                value: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full_NoAuto.ini"
+                label: "Fizz 自用规则（DNS-Prevent-Leakage）",
+                value: "https://raw.githubusercontent.com/fizzyob/DNS-Prevent-Leakage/refs/heads/main/Fizzown_online.ini"
               },
               {
                 label: "默认",
