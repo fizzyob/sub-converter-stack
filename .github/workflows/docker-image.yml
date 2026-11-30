@@ -24,8 +24,6 @@ jobs:
           push: true
           tags: ghcr.io/fizzyob/sub-converter-stack-frontend:latest
           build-args: |
-            VUE_APP_SUBCONVERTER_DEFAULT_BACKEND=https://backend.example.com
-            VUE_APP_MYURLS_DEFAULT_BACKEND=https://short.example.com
             VUE_APP_CONFIG_UPLOAD_BACKEND=https://upload.example.com
   backend:
     runs-on: ubuntu-latest

@@ -430,8 +430,11 @@ const configScriptBackend = process.env.VUE_APP_CONFIG_UPLOAD_BACKEND + '/api.ph
 const remoteConfigSample = process.env.VUE_APP_SUBCONVERTER_REMOTE_CONFIG
 const scriptConfigSample = process.env.VUE_APP_SCRIPT_CONFIG
 const filterConfigSample = process.env.VUE_APP_FILTER_CONFIG
-const defaultBackend = process.env.VUE_APP_SUBCONVERTER_DEFAULT_BACKEND
-const shortUrlBackend = process.env.VUE_APP_MYURLS_DEFAULT_BACKEND + '/short'
+// 【后端地址】可改为自己在 1Panel 反代后的 HTTPS 地址；也可使用 Fizz 的公开后端。
+const defaultBackend = process.env.VUE_APP_SUBCONVERTER_DEFAULT_BACKEND || 'https://subbackend.okok.pp.ua'
+// 【短链地址】可改为自己的独立短链服务；短链不是转换后端自带的功能。
+const shortUrlBase = process.env.VUE_APP_MYURLS_DEFAULT_BACKEND || 'https://s.skrskr.pp.ua'
+const shortUrlBackend = shortUrlBase + '/short'
 const configUploadBackend = process.env.VUE_APP_CONFIG_UPLOAD_BACKEND + '/sub.php'
 const basicVideo = process.env.VUE_APP_BASIC_VIDEO
 const advancedVideo = process.env.VUE_APP_ADVANCED_VIDEO

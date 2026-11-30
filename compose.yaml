@@ -17,8 +17,8 @@ services:
     build:
       context: .
       args:
-        VUE_APP_SUBCONVERTER_DEFAULT_BACKEND: ${VUE_APP_SUBCONVERTER_DEFAULT_BACKEND:-https://backend.example.com}
-        VUE_APP_MYURLS_DEFAULT_BACKEND: ${VUE_APP_MYURLS_DEFAULT_BACKEND:-https://short.example.com}
+        VUE_APP_SUBCONVERTER_DEFAULT_BACKEND: ${VUE_APP_SUBCONVERTER_DEFAULT_BACKEND:-}
+        VUE_APP_MYURLS_DEFAULT_BACKEND: ${VUE_APP_MYURLS_DEFAULT_BACKEND:-}
         VUE_APP_CONFIG_UPLOAD_BACKEND: ${VUE_APP_CONFIG_UPLOAD_BACKEND:-https://upload.example.com}
     restart: unless-stopped
     ports:
