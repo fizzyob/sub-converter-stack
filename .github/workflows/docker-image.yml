@@ -1,4 +1,4 @@
-name: Build private images
+name: Build images
 on:
   push:
     branches: [main]

@@ -1,4 +1,4 @@
-# 私有订阅转换套件（前端 + SubConverter-Extended）
+# 订阅转换套件（前端 + SubConverter-Extended）
 
 本项目把自定义的 [sub-web-modify](https://github.com/youshandefeiyang/sub-web-modify) Vue 前端与 [SubConverter-Extended](https://github.com/Aethersailor/SubConverter-Extended) 后端放进一套 Docker Compose。前端保留格式选项与规则列表；后端**仅继承上游 v1.11.12 镜像**，不修改其源码。前端沿用 MIT 许可，后端遵循上游 GPL-3.0。
 
@@ -18,7 +18,7 @@
    cp .env.deploy.example .env.deploy
    nano .env.deploy
    ```
-   **必改** `FRONTEND_DOMAIN`、`BACKEND_DOMAIN` 为真实且不同的域名（只填主机名，不加 `https://`）。私有仓库克隆需要先登录有权限的 GitHub 账户；不要把令牌贴在命令或仓库里。
+   **必改** `FRONTEND_DOMAIN`、`BACKEND_DOMAIN` 为真实且不同的域名（只填主机名，不加 `https://`）。公开仓库可以直接克隆；不要把令牌贴在命令或仓库里。
 3. **首次安装**：
    ```bash
    bash scripts/deploy.sh
@@ -41,8 +41,8 @@
 - 升级后端：先备份 `data/backend/` 与 `backend/pref.toml`，再把 `backend/Dockerfile` 的 `FROM` 和工作流镜像标签更新到核对过的上游正式版，然后运行脚本。不要自动追逐 `latest`。
 - 回滚：保留升级前镜像、数据和配置快照，恢复匹配版本后 `docker compose --env-file .env.deploy up -d --no-build`。数据结构可能不向下兼容。
 
-## 私有镜像
+## GHCR 镜像
 
-`.github/workflows/docker-image.yml` 在本私有仓库构建两张 GHCR 镜像，使用 `GITHUB_TOKEN` 发布，无需保存个人令牌。**前端 CI 镜像使用占位后端域名，只供验证可重复构建；必须用 `scripts/deploy.sh` 按自己的域名在部署机重新构建，不能直接用 CI 默认前端镜像上线。** 在 GitHub Packages 检查两包可见性保持私有。
+`.github/workflows/docker-image.yml` 构建两张 GHCR 镜像，使用 GitHub Actions 自带的 `GITHUB_TOKEN` 发布，无需保存个人令牌。**前端 CI 镜像使用占位后端域名，只供验证可重复构建；必须用 `scripts/deploy.sh` 按自己的域名在部署机重新构建，不能直接用 CI 默认前端镜像上线。** 仓库和 GHCR 包是分别设置的：公开仓库不保证镜像也公开。若要允许匿名拉取镜像，还需在两个 GitHub Packages 的 Package settings 分别设置 Public，并验证匿名拉取。
 
 前端来源：`youshandefeiyang/sub-web-modify`（MIT），仅做个人定制、域名参数化与容器化；后端来源：`Aethersailor/SubConverter-Extended`（GPL-3.0），本仓库仅在 `backend/Dockerfile` 继承其镜像，后端应用源码不在本仓库。外部规则与输入订阅可能访问第三方 URL，只使用你信任的来源。
