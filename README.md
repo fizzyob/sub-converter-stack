@@ -11,7 +11,7 @@
 ```bash
 git clone https://github.com/fizzyob/sub-converter-stack.git
 cd sub-converter-stack
-docker pull aethersailor/subconverter-extended:v1.12.0
+docker pull aethersailor/subconverter-extended:v1.13.0
 mkdir -p data/backend/db data/backend/stats
 cp backend/pref.example.toml backend/pref.toml
 nano backend/pref.toml
@@ -25,7 +25,7 @@ docker run -d --name my-subbackend --restart unless-stopped \
   -v "$(pwd)/data/backend/db:/base/db" \
   -v "$(pwd)/data/backend/stats:/base/stats" \
   -v "$(pwd)/backend/pref.toml:/base/pref.toml:ro" \
-  aethersailor/subconverter-extended:v1.12.0
+  aethersailor/subconverter-extended:v1.13.0
 curl -f http://127.0.0.1:25500/healthz
 ```
 
