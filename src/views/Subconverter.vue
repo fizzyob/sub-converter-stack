@@ -954,7 +954,7 @@ export default {
     this.isPC = this.$getOS().isPc;
   },
   mounted() {
-    this.tanchuang();
+    if (typeof this.tanchuang === 'function') this.tanchuang();
     this.form.clientType = "clash";
     this.getBackendVersion();
     this.anhei();
