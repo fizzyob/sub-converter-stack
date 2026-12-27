@@ -40,4 +40,4 @@ jobs:
           context: ./backend
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/fizzyob/sub-converter-stack-backend:1.16.1
+          tags: ghcr.io/fizzyob/sub-converter-stack-backend:1.16.2

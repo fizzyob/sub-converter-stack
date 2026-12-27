@@ -1,3 +1,3 @@
-FROM aethersailor/subconverter-extended:v1.16.1
+FROM aethersailor/subconverter-extended:v1.16.2
 LABEL org.opencontainers.image.source="https://github.com/fizzyob/sub-converter-stack"
 LABEL org.opencontainers.image.description="Upstream SubConverter-Extended mirror; no application code changes"
